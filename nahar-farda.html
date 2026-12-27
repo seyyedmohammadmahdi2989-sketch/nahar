@@ -1,0 +1,1432 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ناهار فردا</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FBF7F0;
+      --bg-accent: #F4EBDC;
+      --surface: #FFFFFF;
+      --surface-soft: #FDFBF7;
+      --ink: #2C221B;
+      --ink-muted: #6F6053;
+      --border: #E8DDCE;
+      --border-strong: #D9C9B3;
+      --primary: #B85D19;
+      --primary-hover: #9C4C12;
+      --primary-soft: #FDF1E6;
+      --bale: #0F8A73;
+      --bale-hover: #0B705D;
+      --bale-soft: #E9F7F4;
+      --success: #2F6F4E;
+      --success-soft: #EBF5EF;
+      --danger: #B33A3A;
+      --shadow-sm: 0 2px 10px rgba(44, 34, 27, 0.05);
+      --shadow-md: 0 14px 36px rgba(44, 34, 27, 0.08);
+      --radius-lg: 26px;
+      --radius-md: 18px;
+      --radius-sm: 12px;
+      --font: 'Vazirmatn', 'Tahoma', 'Arial', system-ui, -apple-system, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: var(--font);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 14% 10%, rgba(224, 159, 62, 0.16) 0%, transparent 44%),
+        radial-gradient(circle at 86% 90%, rgba(143, 45, 86, 0.1) 0%, transparent 42%),
+        radial-gradient(circle at 50% 50%, rgba(244, 235, 220, 0.5) 0%, transparent 72%);
+      color: var(--ink);
+      min-height: 100vh;
+      padding: 24px 14px 48px;
+      line-height: 1.65;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 490px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 26px 20px;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+      animation: fadeSlideIn 0.24s ease;
+    }
+
+    @media (min-width: 500px) {
+      .card {
+        padding: 32px 28px;
+      }
+    }
+
+    /* Header */
+    .hero {
+      text-align: center;
+      padding-bottom: 18px;
+      border-bottom: 1px dashed var(--border-strong);
+      margin-bottom: 22px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 13px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      border: 1px solid rgba(184, 93, 25, 0.16);
+    }
+
+    .hero h1 {
+      font-size: 1.95rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      line-height: 1.3;
+      margin-bottom: 8px;
+    }
+
+    .hero p {
+      color: var(--ink-muted);
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    /* Form Controls */
+    .field-group {
+      margin-bottom: 20px;
+    }
+
+    .field-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+
+    .field-label .optional-tag {
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+
+    .text-input {
+      width: 100%;
+      font-family: var(--font);
+      font-size: 0.96rem;
+      color: var(--ink);
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+
+    .text-input::placeholder {
+      color: #A09182;
+    }
+
+    .text-input:focus {
+      border-color: var(--primary);
+      background: #FFFFFF;
+      box-shadow: 0 0 0 4px rgba(184, 93, 25, 0.12);
+    }
+
+    /* Selection Status Bar */
+    .selection-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .selection-label {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .counter-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--bg-accent);
+      color: var(--ink-muted);
+      transition: all 0.2s ease;
+    }
+
+    .counter-pill.has-some {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .counter-pill.is-full {
+      background: var(--success-soft);
+      color: var(--success);
+    }
+
+    /* Options List with Real Photos */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .option-btn {
+      width: 100%;
+      font-family: var(--font);
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      text-align: right;
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px 14px 10px 16px;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+      position: relative;
+      color: var(--ink);
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--border-strong);
+      background: #FFFFFF;
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .option-btn:active:not(:disabled) {
+      transform: scale(0.99);
+    }
+
+    .option-btn.selected {
+      background: #FFFFFF;
+      border-color: var(--accent, var(--primary));
+      box-shadow: 0 6px 18px rgba(44, 34, 27, 0.08), inset 0 0 0 1px var(--accent, var(--primary));
+    }
+
+    .option-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      background: #F5F1EB;
+      border-style: dashed;
+    }
+
+    .food-thumb-wrap {
+      width: 68px;
+      height: 68px;
+      border-radius: 14px;
+      flex-shrink: 0;
+      overflow: hidden;
+      background: var(--accent-soft, var(--primary-soft));
+      border: 1px solid rgba(44, 34, 27, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .food-thumb-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .food-thumb-fallback {
+      font-size: 1.9rem;
+      line-height: 1;
+      display: none;
+    }
+
+    .food-thumb-wrap.img-failed .food-thumb-img {
+      display: none;
+    }
+
+    .food-thumb-wrap.img-failed .food-thumb-fallback {
+      display: block;
+    }
+
+    .option-title {
+      flex: 1;
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.4;
+      min-width: 0;
+    }
+
+    .check-circle {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      border: 2px solid var(--border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background: #FFFFFF;
+      color: #FFFFFF;
+      transition: all 0.2s ease;
+    }
+
+    .option-btn.selected .check-circle {
+      background: var(--accent, var(--primary));
+      border-color: var(--accent, var(--primary));
+    }
+
+    .check-circle svg {
+      width: 15px;
+      height: 15px;
+      opacity: 0;
+      transform: scale(0.6);
+      transition: all 0.16s ease;
+    }
+
+    .option-btn.selected .check-circle svg {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* Hint Text */
+    .limit-hint {
+      min-height: 22px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 18px;
+      padding: 0 2px;
+    }
+
+    .limit-hint.is-max {
+      color: var(--success);
+      font-weight: 600;
+    }
+
+    .limit-hint.is-warn {
+      color: var(--danger);
+      font-weight: 600;
+    }
+
+    /* Buttons */
+    .btn {
+      font-family: var(--font);
+      border: none;
+      border-radius: var(--radius-sm);
+      font-size: 0.94rem;
+      font-weight: 700;
+      padding: 13px 16px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.15s ease, background-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+      text-decoration: none;
+      line-height: 1.4;
+      text-align: center;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      width: 100%;
+      background: var(--primary);
+      color: #FFFFFF;
+      box-shadow: 0 6px 18px rgba(184, 93, 25, 0.26);
+      padding: 14px 16px;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .btn-bale {
+      width: 100%;
+      background: var(--bale);
+      color: #FFFFFF;
+      box-shadow: 0 8px 20px rgba(15, 138, 115, 0.26);
+      font-size: 0.98rem;
+      padding: 14px 16px;
+    }
+
+    .btn-bale:hover {
+      background: var(--bale-hover);
+    }
+
+    .btn-ink {
+      background: var(--ink);
+      color: #FFFFFF;
+    }
+
+    .btn-ink:hover {
+      background: #1F1813;
+    }
+
+    .btn-soft {
+      background: var(--bg-accent);
+      color: var(--ink);
+      border: 1px solid var(--border);
+    }
+
+    .btn-soft:hover {
+      background: #ECE0CE;
+    }
+
+    .btn-outline {
+      background: #FFFFFF;
+      color: var(--ink);
+      border: 1.5px solid var(--border-strong);
+    }
+
+    .btn-outline:hover {
+      background: var(--surface-soft);
+      border-color: var(--ink-muted);
+    }
+
+    .btn-sm {
+      font-size: 0.84rem;
+      padding: 9px 13px;
+    }
+
+    /* Post-Vote PNG Card Confirmation View */
+    .share-view {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      animation: fadeSlideIn 0.28s ease;
+    }
+
+    .share-status {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      background: var(--success-soft);
+      color: var(--success);
+      border: 1px solid rgba(47, 111, 78, 0.18);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      align-self: center;
+    }
+
+    .card-preview-frame {
+      background: var(--bg-accent);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 10px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 240px;
+    }
+
+    .card-preview-img {
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      border-radius: 14px;
+      display: block;
+      box-shadow: 0 8px 24px rgba(44, 34, 27, 0.1);
+    }
+
+    .card-loading {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      background: var(--bg-accent);
+      border-radius: 20px;
+    }
+
+    .spinner {
+      width: 24px;
+      height: 24px;
+      border: 3px solid rgba(184, 93, 25, 0.2);
+      border-top-color: var(--primary);
+      border-radius: 999px;
+      animation: spin 0.7s linear infinite;
+    }
+
+    .bale-hint {
+      background: var(--bale-soft);
+      border: 1px solid rgba(15, 138, 115, 0.22);
+      color: #0B594A;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      line-height: 1.55;
+      text-align: center;
+    }
+
+    .share-text-preview {
+      background: var(--surface-soft);
+      border: 1px dashed var(--border-strong);
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 0.84rem;
+      color: var(--ink);
+      text-align: center;
+      word-break: break-word;
+      user-select: all;
+    }
+
+    .share-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .share-actions-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    @media (max-width: 420px) {
+      .share-actions-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .share-actions-grid .span-full-mobile {
+        grid-column: 1 / -1;
+      }
+    }
+
+    .ltr-id {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+      font-weight: 800;
+    }
+
+    .secondary-links {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border-strong);
+    }
+
+    .link-btn {
+      font-family: var(--font);
+      background: transparent;
+      border: none;
+      color: var(--ink-muted);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .link-btn:hover {
+      background: var(--bg-accent);
+      color: var(--ink);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(24px);
+      background: #2C221B;
+      color: #FFFFFF;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 10px 16px;
+      border-radius: 14px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.24);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      z-index: 100;
+      max-width: calc(100vw - 28px);
+      text-align: center;
+      line-height: 1.5;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <main class="app-container">
+    <section class="card" aria-labelledby="poll-title">
+      <header class="hero">
+        <div class="hero-badge">
+          <span aria-hidden="true">🌿</span>
+          <span>دورهمی دوستانه</span>
+        </div>
+        <h1 id="poll-title">ناهار فردا</h1>
+        <p>برای ناهار فردا، ۱ یا ۲ مورد از غذاهای زیر رو انتخاب کنید:</p>
+      </header>
+
+      <!-- Voting Form -->
+      <form id="poll-form" novalidate>
+        <div class="field-group">
+          <label class="field-label" for="guest-name">
+            <span>نام شما</span>
+            <span class="optional-tag">اختیاری</span>
+          </label>
+          <input
+            id="guest-name"
+            class="text-input"
+            type="text"
+            maxlength="36"
+            placeholder="مثلاً سارا یا علی..."
+            autocomplete="name"
+          />
+        </div>
+
+        <div class="selection-meta">
+          <span class="selection-label">انتخاب غذا</span>
+          <span id="counter-pill" class="counter-pill">۰ از ۲ انتخاب شده</span>
+        </div>
+
+        <div id="options-list" class="options-list" role="group" aria-label="گزینه‌های ناهار"></div>
+
+        <div id="limit-hint" class="limit-hint" aria-live="polite">
+          حداقل ۱ و حداکثر ۲ غذا می‌توانید انتخاب کنید.
+        </div>
+
+        <button id="submit-btn" class="btn btn-primary" type="submit" disabled>
+          <span>نهایی کردن رأی و فرستادن برای فردوس</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 6L9 17l-5-5" />
+          </svg>
+        </button>
+      </form>
+
+      <!-- Confirmation View with Minimal 1080×1080 PNG Card + Bale Send -->
+      <div id="share-view" class="share-view hidden" aria-live="polite">
+        <div class="share-status">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 6L9 17l-5-5" />
+          </svg>
+          <span>کارت رأی شما آماده ارسال است</span>
+        </div>
+
+        <div class="card-preview-frame">
+          <div id="card-loading" class="card-loading">
+            <div class="spinner" aria-hidden="true"></div>
+            <span>در حال ساخت کارت...</span>
+          </div>
+          <img id="card-preview-img" class="card-preview-img hidden" alt="کارت رأی ناهار فردا" />
+        </div>
+
+        <div id="share-text-preview" class="share-text-preview"></div>
+
+        <div class="share-actions">
+          <a
+            id="bale-send-btn"
+            class="btn btn-bale"
+            href="https://ble.ir/fe1359"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="22" y1="2" x2="11" y2="13" />
+              <polygon points="22 2 15 22 11 13 2 9 22 2" />
+            </svg>
+            <span>فرستادن برای فردوس در بله</span>
+          </a>
+
+          <div id="bale-hint" class="bale-hint hidden">
+            متن رأی کپی شد! در چت فردوس (<span class="ltr-id">@fe1359</span>) پیست و ارسال کن (اگر خواستی عکس کارت را هم پیوست کن).
+          </div>
+
+          <button id="copy-bale-link-btn" class="link-btn" type="button" style="align-self: center; font-size: 0.78rem; padding: 4px 10px;">
+            <span>کپی لینک بله (<span class="ltr-id">ble.ir/fe1359</span>)</span>
+          </button>
+
+          <div class="share-actions-grid">
+            <button id="download-btn" class="btn btn-ink btn-sm" type="button">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              <span>دانلود عکس</span>
+            </button>
+
+            <button id="share-btn" class="btn btn-soft btn-sm" type="button">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="18" cy="5" r="3" />
+                <circle cx="6" cy="12" r="3" />
+                <circle cx="18" cy="19" r="3" />
+                <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+                <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+              </svg>
+              <span>اشتراک‌گذاری عکس</span>
+            </button>
+
+            <button id="copy-btn" class="btn btn-outline btn-sm span-full-mobile" type="button">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+              </svg>
+              <span>کپی متن</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="secondary-links">
+          <button id="edit-vote-btn" class="link-btn" type="button">تغییر انتخاب</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Hidden High-Res Canvas for PNG Card Export (no cross-origin images drawn on canvas) -->
+  <canvas id="share-canvas" width="1080" height="1080" class="hidden" aria-hidden="true"></canvas>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var MAX_SELECTIONS = 2;
+      var EXPORT_FILENAME = 'nahar-farda-vote.png';
+      var BALE_URL = 'https://ble.ir/fe1359';
+
+      var FOOD_OPTIONS = [
+        {
+          id: 'fesenjan',
+          name: 'فسنجون',
+          emoji: '🍲',
+          photoUrl: 'https://eatthebite.com/wp-content/uploads/2025/03/khoresh-fesenjan-persian-pomegranate-and-walnut-stew-1.jpg',
+          accent: '#8B2635',
+          accentSoft: '#F9ECEE',
+          borderTint: '#E8C5CB'
+        },
+        {
+          id: 'karafs',
+          name: 'خورشت کرفس',
+          emoji: '🌿',
+          photoUrl: 'https://images.ctfassets.net/mucdmvfhn5wx/2WaXylMQoa6tJGN6edKBHt/700c1f24ef3a4f25c867c41e5125d7a4/WhatsApp_Image_2021-01-05_at_22.47.43.jpeg',
+          accent: '#35684A',
+          accentSoft: '#EAF4EE',
+          borderTint: '#C3DEC9'
+        },
+        {
+          id: 'soup-jo',
+          name: 'سوپ جو',
+          emoji: '🥣',
+          photoUrl: 'https://www.themediterraneandish.com/wp-content/uploads/2023/09/Soupe-Jo_8.jpg',
+          accent: '#C47B17',
+          accentSoft: '#FDF3E3',
+          borderTint: '#EED6AF'
+        },
+        {
+          id: 'soup-shir',
+          name: 'سوپ شیر',
+          emoji: '🥛',
+          photoUrl: 'https://labsalliebe.com/en/wp-content/uploads/sites/2/2025/01/Soup-e-Shir-Herzhafte-cremige-Milchsuppe-1.jpeg',
+          accent: '#4F7182',
+          accentSoft: '#EDF3F6',
+          borderTint: '#C5D8E1'
+        }
+      ];
+
+      var FOOD_MAP = {};
+      for (var i = 0; i < FOOD_OPTIONS.length; i++) {
+        FOOD_MAP[FOOD_OPTIONS[i].id] = FOOD_OPTIONS[i];
+      }
+
+      // State
+      var selectedIds = [];
+      var lastSubmittedVote = null;
+      var generatedDataUrl = null;
+      var generatedBlob = null;
+      var toastTimer = null;
+
+      // DOM References
+      var pollForm = document.getElementById('poll-form');
+      var guestNameInput = document.getElementById('guest-name');
+      var optionsList = document.getElementById('options-list');
+      var counterPill = document.getElementById('counter-pill');
+      var limitHint = document.getElementById('limit-hint');
+      var submitBtn = document.getElementById('submit-btn');
+
+      var shareView = document.getElementById('share-view');
+      var cardLoading = document.getElementById('card-loading');
+      var cardPreviewImg = document.getElementById('card-preview-img');
+      var shareTextPreview = document.getElementById('share-text-preview');
+      var baleSendBtn = document.getElementById('bale-send-btn');
+      var baleHint = document.getElementById('bale-hint');
+      var copyBaleLinkBtn = document.getElementById('copy-bale-link-btn');
+      var shareBtn = document.getElementById('share-btn');
+      var downloadBtn = document.getElementById('download-btn');
+      var copyBtn = document.getElementById('copy-btn');
+      var editVoteBtn = document.getElementById('edit-vote-btn');
+      var shareCanvas = document.getElementById('share-canvas');
+      var toastEl = document.getElementById('toast');
+
+      function toPersianDigits(value) {
+        var digits = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
+        return String(value).replace(/\d/g, function (d) {
+          return digits[parseInt(d, 10)];
+        });
+      }
+
+      function showToast(message) {
+        if (!toastEl) return;
+        if (toastTimer) clearTimeout(toastTimer);
+        toastEl.textContent = message;
+        toastEl.classList.add('show');
+        toastTimer = setTimeout(function () {
+          toastEl.classList.remove('show');
+        }, 3200);
+      }
+
+      function buildShareText(vote) {
+        if (!vote || !Array.isArray(vote.choices)) return '';
+        var pickedNames = [];
+        for (var k = 0; k < vote.choices.length; k++) {
+          var food = FOOD_MAP[vote.choices[k]];
+          if (food) pickedNames.push(food.name);
+        }
+        var formattedList = pickedNames.join(' و ');
+        if (vote.hasCustomName && vote.name) {
+          return 'سلام! من ' + vote.name + ' هستم. نظر من برای ناهار فردا: ' + formattedList;
+        }
+        return 'سلام! نظر من برای ناهار فردا: ' + formattedList;
+      }
+
+      function copyTextSyncFallback(text) {
+        var copied = false;
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.top = '-9999px';
+          ta.style.right = '-9999px';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          if (ta.setSelectionRange) {
+            ta.setSelectionRange(0, text.length);
+          }
+          copied = document.execCommand('copy');
+          document.body.removeChild(ta);
+        } catch (err) {
+          copied = false;
+        }
+        return copied;
+      }
+
+      function copyToClipboard(text, customSuccessMessage) {
+        var msg = customSuccessMessage || 'متن رأی کپی شد!';
+        if (copyTextSyncFallback(text)) {
+          showToast(msg);
+          return true;
+        }
+        try {
+          if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+            navigator.clipboard.writeText(text).then(function () {
+              showToast(msg);
+            }).catch(function () {
+              showToast('کپی خودکار انجام نشد؛ متن بالای دکمه را دستی کپی کنید.');
+            });
+            return true;
+          }
+        } catch (err) {
+          // ignore
+        }
+        showToast('کپی خودکار انجام نشد؛ متن بالای دکمه را دستی کپی کنید.');
+        return false;
+      }
+
+      function isSelected(id) {
+        return selectedIds.indexOf(id) !== -1;
+      }
+
+      function drawRoundRect(ctx, x, y, w, h, r) {
+        var radius = Math.min(r, w / 2, h / 2);
+        ctx.beginPath();
+        ctx.moveTo(x + radius, y);
+        ctx.arcTo(x + w, y, x + w, y + h, radius);
+        ctx.arcTo(x + w, y + h, x, y + h, radius);
+        ctx.arcTo(x, y + h, x, y, radius);
+        ctx.arcTo(x, y, x + w, y, radius);
+        ctx.closePath();
+      }
+
+      // Draw crisp 1080×1080 PNG card using vector/emoji/text only (ZERO CORS taint)
+      function drawCardToCanvas(vote) {
+        if (!shareCanvas) return false;
+        var ctx = null;
+        try {
+          ctx = shareCanvas.getContext('2d');
+        } catch (err) {
+          return false;
+        }
+        if (!ctx) return false;
+
+        var SIZE = 1080;
+        shareCanvas.width = SIZE;
+        shareCanvas.height = SIZE;
+        var fontFamily = "'Vazirmatn', 'Tahoma', 'Arial', sans-serif";
+
+        var bgGrad = ctx.createLinearGradient(0, 0, SIZE, SIZE);
+        bgGrad.addColorStop(0, '#FDF8F0');
+        bgGrad.addColorStop(0.5, '#FAF3E6');
+        bgGrad.addColorStop(1, '#F3E7D4');
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, SIZE, SIZE);
+
+        var glow1 = ctx.createRadialGradient(180, 160, 20, 180, 160, 380);
+        glow1.addColorStop(0, 'rgba(224, 159, 62, 0.22)');
+        glow1.addColorStop(1, 'rgba(224, 159, 62, 0)');
+        ctx.fillStyle = glow1;
+        ctx.fillRect(0, 0, SIZE, SIZE);
+
+        var glow2 = ctx.createRadialGradient(900, 920, 20, 900, 920, 420);
+        glow2.addColorStop(0, 'rgba(139, 38, 53, 0.12)');
+        glow2.addColorStop(1, 'rgba(139, 38, 53, 0)');
+        ctx.fillStyle = glow2;
+        ctx.fillRect(0, 0, SIZE, SIZE);
+
+        var pad = 74;
+        var cardW = SIZE - pad * 2;
+        var cardH = SIZE - pad * 2;
+
+        ctx.save();
+        ctx.shadowColor = 'rgba(44, 34, 27, 0.09)';
+        ctx.shadowBlur = 44;
+        ctx.shadowOffsetY = 16;
+        drawRoundRect(ctx, pad, pad, cardW, cardH, 52);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fill();
+        ctx.restore();
+
+        drawRoundRect(ctx, pad, pad, cardW, cardH, 52);
+        ctx.strokeStyle = '#E8DDCE';
+        ctx.lineWidth = 3;
+        ctx.stroke();
+
+        drawRoundRect(ctx, pad + 26, pad + 26, cardW - 52, cardH - 52, 36);
+        ctx.strokeStyle = 'rgba(184, 93, 25, 0.11)';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        try {
+          ctx.direction = 'rtl';
+        } catch (err) {
+          // ignore
+        }
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+
+        // Top badge
+        var badgeText = 'ناهار فردا';
+        ctx.font = '700 32px ' + fontFamily;
+        var badgeTextW = ctx.measureText(badgeText).width;
+        var badgeW = Math.max(200, badgeTextW + 96);
+        var badgeH = 68;
+        var badgeX = (SIZE - badgeW) / 2;
+        var badgeY = 176;
+
+        drawRoundRect(ctx, badgeX, badgeY, badgeW, badgeH, 34);
+        ctx.fillStyle = '#FDF1E6';
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(184, 93, 25, 0.22)';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        ctx.fillStyle = '#B85D19';
+        ctx.fillText(badgeText, SIZE / 2, badgeY + badgeH / 2 + 2);
+
+        // Headline
+        var hasName = vote.hasCustomName && vote.name && vote.name.trim().length > 0;
+        var headline = hasName ? (vote.name.trim() + '، نظر من اینه:') : 'نظر من اینه:';
+
+        var headlineSize = hasName ? 54 : 64;
+        ctx.font = '800 ' + headlineSize + 'px ' + fontFamily;
+        while (ctx.measureText(headline).width > cardW - 140 && headlineSize > 32) {
+          headlineSize -= 2;
+          ctx.font = '800 ' + headlineSize + 'px ' + fontFamily;
+        }
+        ctx.fillStyle = '#2C221B';
+        ctx.fillText(headline, SIZE / 2, 326);
+
+        ctx.fillStyle = '#D9C9B3';
+        ctx.fillRect(SIZE / 2 - 58, 392, 116, 4);
+        ctx.beginPath();
+        ctx.arc(SIZE / 2, 394, 7, 0, Math.PI * 2);
+        ctx.fillStyle = '#B85D19';
+        ctx.fill();
+
+        // Dish pills
+        var picks = [];
+        for (var p = 0; p < vote.choices.length; p++) {
+          if (FOOD_MAP[vote.choices[p]]) picks.push(FOOD_MAP[vote.choices[p]]);
+        }
+
+        var pillW = cardW - 156;
+        var pillX = (SIZE - pillW) / 2;
+
+        if (picks.length === 1) {
+          var single = picks[0];
+          var sPillH = 224;
+          var sPillY = 470;
+
+          drawRoundRect(ctx, pillX, sPillY, pillW, sPillH, 36);
+          ctx.fillStyle = single.accentSoft;
+          ctx.fill();
+          ctx.strokeStyle = single.borderTint;
+          ctx.lineWidth = 3.5;
+          ctx.stroke();
+
+          drawRoundRect(ctx, pillX + pillW - 22, sPillY + 34, 8, sPillH - 68, 4);
+          ctx.fillStyle = single.accent;
+          ctx.fill();
+
+          ctx.font = "400 72px 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', " + fontFamily;
+          ctx.fillText(single.emoji, SIZE / 2, sPillY + 78);
+
+          ctx.font = '800 58px ' + fontFamily;
+          ctx.fillStyle = '#2C221B';
+          ctx.fillText(single.name, SIZE / 2, sPillY + 160);
+        } else {
+          var mPillH = 148;
+          var gap = 30;
+          var startY = 466;
+
+          for (var idx = 0; idx < picks.length; idx++) {
+            var item = picks[idx];
+            var mPillY = startY + idx * (mPillH + gap);
+
+            drawRoundRect(ctx, pillX, mPillY, pillW, mPillH, 30);
+            ctx.fillStyle = item.accentSoft;
+            ctx.fill();
+            ctx.strokeStyle = item.borderTint;
+            ctx.lineWidth = 3;
+            ctx.stroke();
+
+            var circleX = pillX + pillW - 84;
+            var circleY = mPillY + mPillH / 2;
+            ctx.beginPath();
+            ctx.arc(circleX, circleY, 44, 0, Math.PI * 2);
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fill();
+            ctx.strokeStyle = item.borderTint;
+            ctx.lineWidth = 2;
+            ctx.stroke();
+
+            ctx.font = "400 46px 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', " + fontFamily;
+            ctx.fillText(item.emoji, circleX, circleY + 3);
+
+            ctx.textAlign = 'right';
+            ctx.font = '800 48px ' + fontFamily;
+            ctx.fillStyle = '#2C221B';
+            ctx.fillText(item.name, circleX - 70, circleY + 2);
+
+            var dotX = pillX + 58;
+            ctx.beginPath();
+            ctx.arc(dotX, circleY, 20, 0, Math.PI * 2);
+            ctx.fillStyle = item.accent;
+            ctx.fill();
+
+            ctx.strokeStyle = '#FFFFFF';
+            ctx.lineWidth = 4.5;
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+            ctx.beginPath();
+            ctx.moveTo(dotX - 8, circleY);
+            ctx.lineTo(dotX - 2, circleY + 6);
+            ctx.lineTo(dotX + 9, circleY - 6);
+            ctx.stroke();
+
+            ctx.textAlign = 'center';
+          }
+        }
+
+        // Minimal footer
+        var divY = 858;
+        ctx.strokeStyle = '#EAE0D2';
+        ctx.lineWidth = 2.5;
+        if (ctx.setLineDash) ctx.setLineDash([10, 10]);
+        ctx.beginPath();
+        ctx.moveTo(pad + 110, divY);
+        ctx.lineTo(SIZE - pad - 110, divY);
+        ctx.stroke();
+        if (ctx.setLineDash) ctx.setLineDash([]);
+
+        ctx.font = '600 30px ' + fontFamily;
+        ctx.fillStyle = '#7E6E60';
+        ctx.fillText('دورهمی دوستانه', SIZE / 2, 916);
+
+        return true;
+      }
+
+      function exportCanvasOutputs() {
+        try {
+          generatedDataUrl = shareCanvas.toDataURL('image/png');
+          if (generatedDataUrl && generatedDataUrl.indexOf('data:image/png') === 0) {
+            cardPreviewImg.src = generatedDataUrl;
+            cardPreviewImg.classList.remove('hidden');
+            cardLoading.classList.add('hidden');
+          }
+        } catch (err) {
+          generatedDataUrl = null;
+          cardLoading.innerHTML = '<span>پیش‌نمایش عکس در این مرورگر در دسترس نیست</span>';
+        }
+
+        try {
+          if (typeof shareCanvas.toBlob === 'function') {
+            shareCanvas.toBlob(function (blob) {
+              generatedBlob = blob || null;
+            }, 'image/png');
+          }
+        } catch (err) {
+          generatedBlob = null;
+        }
+      }
+
+      function generateVoteCard(vote) {
+        generatedDataUrl = null;
+        generatedBlob = null;
+        cardLoading.classList.remove('hidden');
+        cardPreviewImg.classList.add('hidden');
+
+        try {
+          if (drawCardToCanvas(vote)) {
+            exportCanvasOutputs();
+          } else {
+            cardLoading.innerHTML = '<span>ساخت عکس کارت با خطا مواجه شد</span>';
+          }
+        } catch (err) {
+          cardLoading.innerHTML = '<span>ساخت عکس کارت با خطا مواجه شد</span>';
+        }
+
+        try {
+          if (document.fonts && document.fonts.ready) {
+            var timedOut = false;
+            var timer = setTimeout(function () {
+              timedOut = true;
+            }, 400);
+
+            document.fonts.ready.then(function () {
+              clearTimeout(timer);
+              if (timedOut || !lastSubmittedVote || lastSubmittedVote.id !== vote.id) return;
+              try {
+                if (drawCardToCanvas(vote)) {
+                  exportCanvasOutputs();
+                }
+              } catch (err) {
+                // Keep already-rendered fallback card
+              }
+            }).catch(function () {
+              clearTimeout(timer);
+            });
+          }
+        } catch (err) {
+          // ignore
+        }
+      }
+
+      function triggerDownload() {
+        if (!generatedDataUrl) {
+          showToast('عکس هنوز آماده نشده است.');
+          return;
+        }
+        try {
+          var link = document.createElement('a');
+          link.href = generatedDataUrl;
+          link.download = EXPORT_FILENAME;
+          link.style.display = 'none';
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          showToast('عکس کارت دانلود شد!');
+        } catch (err) {
+          showToast('دانلود خودکار در این مرورگر پشتیبانی نمی‌شود.');
+        }
+      }
+
+      function shareCard() {
+        if (!lastSubmittedVote) return;
+        var shareText = buildShareText(lastSubmittedVote);
+
+        try {
+          if (generatedBlob && typeof File === 'function' && navigator.share) {
+            var file = new File([generatedBlob], EXPORT_FILENAME, { type: 'image/png' });
+            if (navigator.canShare && navigator.canShare({ files: [file] })) {
+              navigator.share({
+                files: [file],
+                title: 'ناهار فردا',
+                text: shareText
+              }).then(function () {
+                showToast('کارت آماده ارسال شد!');
+              }).catch(function (err) {
+                if (err && err.name === 'AbortError') return;
+                triggerDownload();
+                showToast('عکس دانلود شد؛ می‌توانید از گالری ارسال کنید.');
+              });
+              return;
+            }
+          }
+
+          if (navigator.share) {
+            navigator.share({
+              title: 'ناهار فردا',
+              text: shareText
+            }).then(function () {
+              showToast('متن به اشتراک گذاشته شد.');
+            }).catch(function (err) {
+              if (err && err.name === 'AbortError') return;
+              copyToClipboard(shareText, 'متن رأی کپی شد!');
+            });
+            return;
+          }
+        } catch (err) {
+          // Fallback below
+        }
+
+        triggerDownload();
+        showToast('اشتراک‌گذاری مستقیم در این مرورگر پشتیبانی نمی‌شود؛ عکس دانلود شد.');
+      }
+
+      function renderOptions() {
+        var isFull = selectedIds.length >= MAX_SELECTIONS;
+        optionsList.innerHTML = '';
+
+        for (var m = 0; m < FOOD_OPTIONS.length; m++) {
+          (function (food) {
+            var selected = isSelected(food.id);
+            var disabled = isFull && !selected;
+
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'option-btn' + (selected ? ' selected' : '');
+            btn.disabled = disabled;
+            btn.setAttribute('aria-pressed', selected ? 'true' : 'false');
+            btn.style.setProperty('--accent', food.accent);
+            btn.style.setProperty('--accent-soft', food.accentSoft);
+
+            var thumbWrap = document.createElement('span');
+            thumbWrap.className = 'food-thumb-wrap';
+
+            var img = document.createElement('img');
+            img.className = 'food-thumb-img';
+            img.src = food.photoUrl;
+            img.alt = food.name;
+            img.loading = 'eager';
+            img.decoding = 'async';
+            img.addEventListener('error', function () {
+              thumbWrap.classList.add('img-failed');
+            });
+
+            var fallback = document.createElement('span');
+            fallback.className = 'food-thumb-fallback';
+            fallback.setAttribute('aria-hidden', 'true');
+            fallback.textContent = food.emoji;
+
+            thumbWrap.appendChild(img);
+            thumbWrap.appendChild(fallback);
+
+            var title = document.createElement('span');
+            title.className = 'option-title';
+            title.textContent = food.name;
+
+            var check = document.createElement('span');
+            check.className = 'check-circle';
+            check.setAttribute('aria-hidden', 'true');
+            check.innerHTML =
+              '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">' +
+                '<path d="M20 6L9 17l-5-5" />' +
+              '</svg>';
+
+            btn.appendChild(thumbWrap);
+            btn.appendChild(title);
+            btn.appendChild(check);
+
+            btn.addEventListener('click', function () {
+              toggleOption(food.id);
+            });
+
+            optionsList.appendChild(btn);
+          })(FOOD_OPTIONS[m]);
+        }
+
+        var count = selectedIds.length;
+        counterPill.textContent = toPersianDigits(count) + ' از ' + toPersianDigits(MAX_SELECTIONS) + ' انتخاب شده';
+        counterPill.classList.toggle('has-some', count === 1);
+        counterPill.classList.toggle('is-full', count === MAX_SELECTIONS);
+
+        limitHint.classList.remove('is-max', 'is-warn');
+        if (count === MAX_SELECTIONS) {
+          limitHint.textContent = 'حداکثر ۲ گزینه انتخاب شده است؛ برای تغییر، یکی را لغو کنید.';
+          limitHint.classList.add('is-max');
+        } else if (count === 1) {
+          limitHint.textContent = 'می‌توانید یک گزینه دیگر هم اضافه کنید یا رأی را نهایی کنید.';
+        } else {
+          limitHint.textContent = 'حداقل ۱ و حداکثر ۲ غذا می‌توانید انتخاب کنید.';
+        }
+
+        submitBtn.disabled = count < 1;
+      }
+
+      function toggleOption(id) {
+        var idx = selectedIds.indexOf(id);
+        if (idx !== -1) {
+          selectedIds.splice(idx, 1);
+        } else {
+          if (selectedIds.length >= MAX_SELECTIONS) return;
+          selectedIds.push(id);
+        }
+        renderOptions();
+      }
+
+      // Event Listeners
+      pollForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (selectedIds.length < 1) {
+          limitHint.textContent = 'لطفاً حداقل ۱ غذا انتخاب کنید.';
+          limitHint.classList.add('is-warn');
+          return;
+        }
+
+        var rawName = guestNameInput.value.trim();
+        var hasCustomName = rawName.length > 0;
+
+        lastSubmittedVote = {
+          id: String(Date.now()) + '_' + Math.random().toString(36).slice(2, 7),
+          name: hasCustomName ? rawName : '',
+          hasCustomName: hasCustomName,
+          choices: selectedIds.slice()
+        };
+
+        shareTextPreview.textContent = buildShareText(lastSubmittedVote);
+        baleHint.classList.add('hidden');
+        pollForm.classList.add('hidden');
+        shareView.classList.remove('hidden');
+
+        generateVoteCard(lastSubmittedVote);
+        showToast('رأی ثبت شد! حالا می‌تونی برای فردوس در بله بفرستی');
+      });
+
+      baleSendBtn.addEventListener('click', function () {
+        if (!lastSubmittedVote) return;
+        var text = buildShareText(lastSubmittedVote);
+        copyToClipboard(text, 'متن رأی کپی شد! در چت @fe1359 پیست و ارسال کن.');
+        baleHint.classList.remove('hidden');
+        baleSendBtn.href = BALE_URL;
+      });
+
+      if (copyBaleLinkBtn) {
+        copyBaleLinkBtn.addEventListener('click', function () {
+          copyToClipboard(BALE_URL, 'لینک بله کپی شد! می‌توانید در مرورگر یا بله بازش کنید.');
+        });
+      }
+
+      downloadBtn.addEventListener('click', triggerDownload);
+      shareBtn.addEventListener('click', shareCard);
+      copyBtn.addEventListener('click', function () {
+        if (!lastSubmittedVote) return;
+        copyToClipboard(buildShareText(lastSubmittedVote), 'متن رأی کپی شد!');
+      });
+
+      editVoteBtn.addEventListener('click', function () {
+        if (lastSubmittedVote) {
+          selectedIds = lastSubmittedVote.choices.slice();
+          guestNameInput.value = lastSubmittedVote.hasCustomName ? lastSubmittedVote.name : '';
+        }
+        baleHint.classList.add('hidden');
+        shareView.classList.add('hidden');
+        pollForm.classList.remove('hidden');
+        renderOptions();
+      });
+
+      // Initialize
+      renderOptions();
+    })();
+  </script>
+</body>
+</html>
